@@ -2,7 +2,7 @@
   "use strict";
   document.documentElement.classList.add("js");
 
-  const TG_URL = "https://t.me/Alenilu";
+  const TG_URL = "https://t.me/Alanilu";
   const DEADLINE = { y: 2026, m: 12, d: 6 }; // включительно, 23:59 по Москве
   const TZ = "Europe/Moscow";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

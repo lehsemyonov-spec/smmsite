@@ -110,10 +110,6 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 }
 .top__logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: .95rem; text-decoration: none; }
 .top__logo img { width: 28px; height: 28px; border-radius: 8px; }
-.top__nav { display: none; gap: 28px; font-size: .92rem; color: var(--muted); }
-.top__nav a { text-decoration: none; transition: color .2s; }
-.top__nav a:hover { color: var(--text); }
-@media (min-width: 900px) { .top__nav { display: flex; } }
 
 /* ---------- Первый экран ---------- */
 .hero { position: relative; padding-top: clamp(40px, 7vw, 88px); overflow: clip; }
@@ -177,7 +173,7 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .fact--accent span { color: var(--rose); }
 
 /* ---------- Секции ---------- */
-.section { position: relative; padding-top: var(--sec); }
+.section { position: relative; padding-top: var(--sec); scroll-margin-top: calc(-1 * var(--sec) + 8px); }
 .head { display: grid; gap: 16px 48px; margin-bottom: clamp(40px, 6vw, 64px); }
 @media (min-width: 900px) { .head { grid-template-columns: 7fr 5fr; align-items: end; } }
 .head h2, .band h2, .apply h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
