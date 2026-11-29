@@ -268,8 +268,22 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 /* Условия */
 .terms-wrap { position: relative; }
 .terms { display: grid; overflow: hidden; }
-.terms__coin { position: absolute; z-index: 2; right: -36px; top: -84px; width: 190px; pointer-events: none; rotate: 12deg; filter: drop-shadow(0 20px 30px rgb(0 0 0 / .5)); animation: float 8s ease-in-out infinite; }
-@media (max-width: 899px) { .terms__coin { width: 116px; right: 6px; top: -58px; } }
+/* Монета: верх совпадает с верхом заголовка «Условия», правым краем выходит за панель.
+   Видимая часть картинки: ~8% сверху пусто, ~13% справа пусто. */
+#terms .wrap { position: relative; }
+.terms__coin {
+  --w: clamp(200px, 23vw, 330px);
+  position: absolute; z-index: 2; top: calc(var(--w) * -.081); width: var(--w);
+  right: calc(-1 * clamp(-24px, (100vw - 1200px) / 2 - 10px, 110px));
+  pointer-events: none; filter: drop-shadow(0 24px 34px rgb(0 0 0 / .5)); animation: float 8s ease-in-out infinite;
+}
+#terms .head p { max-width: calc(100% - var(--coin-room, 0px)); }
+/* Правая колонка над панелью отдана монете: подзаголовок стоит под заголовком */
+@media (min-width: 900px) { #terms .head { grid-template-columns: 1fr; } #terms .head p { --coin-room: 0px; max-width: 30rem; } }
+@media (max-width: 899px) {
+  .terms__coin { --w: clamp(130px, 30vw, 240px); right: 0; }
+  #terms .head p { --coin-room: calc(clamp(130px, 30vw, 240px) * .8); }
+}
 @media (min-width: 900px) { .terms { grid-template-columns: 5fr 7fr; } }
 .terms__main { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line-soft); }
 @media (min-width: 900px) { .terms__main { border-bottom: 0; border-right: 1px solid var(--line-soft); } }
