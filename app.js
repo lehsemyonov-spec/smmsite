@@ -40,6 +40,12 @@
   /* ---------- Видео с бабочкой ---------- */
   const video = document.querySelector("[data-video]");
   if (video && !reduced) {
+    // Chrome/Firefox/Edge: webm с настоящей прозрачностью. Safari не умеет альфу в webm — ему mp4 на чёрном с наложением screen.
+    const ua = navigator.userAgent;
+    const isSafari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+    const alpha = !isSafari && video.canPlayType('video/webm; codecs="vp09.00.10.08"') !== "";
+    video.src = alpha ? "img/butterfly.webm" : "img/butterfly.mp4";
+    if (!alpha) video.classList.add("is-screen");
     const start = () => {
       video.preload = "auto";
       video.load();
