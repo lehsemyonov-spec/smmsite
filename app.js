@@ -60,6 +60,31 @@
     }, { passive: true });
   }
 
+  /* ---------- Свет фона переезжает от блока к блоку ---------- */
+  // [розовое x, y, лавандовое x, y] в процентах экрана
+  const GLOW = [
+    [".hero", 78, 22, 12, 72],
+    ["#tasks", 16, 34, 86, 80],
+    ["#day", 72, 74, 18, 18],
+    [".section--people", 86, 38, 10, 86],
+    ["#terms", 76, 30, 22, 82],
+    ["#apply", 22, 72, 86, 22],
+  ];
+  const rose = document.querySelector(".glow--rose");
+  const lav = document.querySelector(".glow--lav");
+  if (rose && lav && "IntersectionObserver" in window) {
+    const set = ([, rx, ry, lx, ly]) => {
+      rose.style.setProperty("--x", rx); rose.style.setProperty("--y", ry);
+      lav.style.setProperty("--x", lx); lav.style.setProperty("--y", ly);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const g = GLOW.find(([sel]) => e.target.matches(sel));
+      if (g) set(g);
+    }), { rootMargin: "-45% 0px -45% 0px" }); // срабатывает, когда блок в середине экрана
+    GLOW.forEach(([sel]) => { const el = document.querySelector(sel); if (el) io.observe(el); });
+  }
+
   /* ---------- Липкая кнопка ---------- */
   const dock = document.querySelector("[data-dock]");
   const hero = document.querySelector(".hero");

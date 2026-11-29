@@ -57,15 +57,30 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* Фон-изображение на всю страницу */
-.backdrop {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 78% 18%, rgb(217 143 176 / .22), transparent 70%),
-    radial-gradient(50% 45% at 10% 70%, rgb(185 166 240 / .14), transparent 70%),
-    linear-gradient(180deg, rgb(14 11 19 / .25), rgb(14 11 19 / .62) 75%),
-    url(img/bg.webp) center / cover no-repeat,
-    var(--bg);
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+/* 1. Фото фона медленно «дышит»: едва заметный зум и сдвиг */
+.backdrop::before {
+  content: ""; position: absolute; inset: 0;
+  background: url(img/bg.webp) center / cover no-repeat;
+  transform-origin: 60% 40%;
+  animation: bg-drift 56s ease-in-out infinite alternate;
+  will-change: transform;
 }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(14 11 19 / .25), rgb(14 11 19 / .62) 75%); }
+@keyframes bg-drift {
+  0%   { transform: scale(1.04) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-2.5%, -1.5%); }
+}
+/* 2. Свет: два пятна переезжают от блока к блоку (позиции задаёт app.js) */
+.glow {
+  position: absolute; z-index: 1; left: 0; top: 0;
+  width: 80vmax; height: 80vmax; border-radius: 50%;
+  translate: calc(var(--x, 50) * 1vw - 50%) calc(var(--y, 50) * 1vh - 50%);
+  transition: translate 2.4s var(--ease), opacity 2.4s var(--ease);
+  will-change: translate;
+}
+.glow--rose { --x: 78; --y: 20; background: radial-gradient(closest-side, rgb(217 143 176 / .26), transparent); }
+.glow--lav  { --x: 10; --y: 72; background: radial-gradient(closest-side, rgb(185 166 240 / .17), transparent); }
 
 /* Стекло */
 .glass {
