@@ -53,6 +53,24 @@
       video.play().catch(() => {}); // если автозапуск запрещён — остаётся картинка
     };
     if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+
+    // Эффект на стыке цикла: запускаем за 0,75 с до конца ролика, он длится 1,15 с и захватывает начало повтора
+    const box = video.parentElement;
+    const LEAD = 0.75;
+    let fired = false;
+    const tick = () => {
+      const d = video.duration;
+      if (d && !video.paused) {
+        const t = video.currentTime;
+        if (!fired && t >= d - LEAD) {
+          fired = true;
+          box.classList.remove("is-seam"); void box.offsetWidth; box.classList.add("is-seam");
+        } else if (fired && t > 1 && t < d - LEAD) fired = false;
+      }
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick); else requestAnimationFrame(tick);
+    };
+    video.addEventListener("playing", () => tick(), { once: true });
+    box.addEventListener("animationend", (e) => { if (e.animationName === "seam-sheen") box.classList.remove("is-seam"); });
   }
 
   /* ---------- Лёгкий параллакс бабочки за курсором ---------- */

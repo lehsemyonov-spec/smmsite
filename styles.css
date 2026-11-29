@@ -162,6 +162,28 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .hero__video.is-screen { mix-blend-mode: screen; }   /* Safari: видео без альфы, чёрный фон «гасится» наложением */
 .hero__butterfly.is-playing .hero__video { opacity: 1; }
 .hero__butterfly.is-playing .hero__still { opacity: 0; transition: opacity .6s; }
+/* Стык цикла: по крыльям проходит перламутровый блик, бабочка мягко вспыхивает изнутри.
+   Блик обрезан по силуэту первого кадра — в момент стыка поза бабочки совпадает с ним. */
+.hero__sheen {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  translate: var(--px, 0) var(--py, 0);
+  background: linear-gradient(110deg, transparent 40%, rgb(255 236 246 / .55) 45.5%, rgb(255 255 255 / .95) 48%, rgb(214 196 255 / .7) 50.5%, transparent 56%) 130% 0 / 300% 100% no-repeat;
+  -webkit-mask: url(img/butterfly.webp) center / 100% 100% no-repeat;
+          mask: url(img/butterfly.webp) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+}
+.hero__butterfly.is-seam .hero__sheen { animation: seam-sheen 1.15s cubic-bezier(.45, 0, .25, 1) both; }
+.hero__butterfly.is-seam .hero__video { animation: seam-glow 1.15s ease-in-out both; }
+@keyframes seam-sheen {
+  0%   { opacity: 0; background-position: 130% 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; background-position: -30% 0; }
+}
+@keyframes seam-glow {
+  0%, 100% { filter: none; }
+  62%      { filter: brightness(1.22) drop-shadow(0 0 18px rgb(242 201 218 / .75)) drop-shadow(0 0 42px rgb(217 143 176 / .45)); }
+}
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(48px, 7vw, 72px); }
