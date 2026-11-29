@@ -13,3 +13,6 @@ FIRST VIEWPORT: на подложке слева крупный заголово
 FORM: календарь-отрывной, 1-й в списке; seed: none (unavailable) — движок Impeccable в этой сессии не запускается.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+
+Изменение: календарь на первом экране убран по просьбе пользователя. Первый экран — только типографика и факты, дедлайн показан плашкой со счётчиком дней. Статичный листок «6 декабря» в блоке отклика сохранён.
