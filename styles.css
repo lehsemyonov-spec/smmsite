@@ -266,42 +266,40 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .person p { color: var(--muted); max-width: 30rem; }
 
 /* Условия */
-.terms-wrap { position: relative; }
-.terms { display: grid; overflow: hidden; }
-/* Монета: верх совпадает с верхом заголовка «Условия», правым краем выходит за панель.
-   Видимая часть картинки: ~8% сверху пусто, ~13% справа пусто. */
-#terms .wrap { position: relative; }
+.terms {
+  --tp: clamp(22px, 4vw, 48px);            /* единый горизонтальный отступ: сумма, ячейки, полоса */
+  --sal: clamp(3rem, 7vw, 5.25rem);
+  display: grid; overflow: hidden;
+}
+@media (min-width: 900px) { #terms .head { grid-template-columns: 1fr; } }
+.terms__main { position: relative; display: flex; flex-direction: column; gap: 14px; padding: var(--tp); padding-right: calc(var(--tp) + 200px); border-bottom: 1px solid var(--line-soft); }
+.terms__salary { font-size: var(--sal); font-weight: 300; line-height: 1; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.terms__main span { color: var(--muted); max-width: 24rem; }
+/* Монета: по высоте от верха цифр до низа подписи, справа отступ как у текста слева */
 .terms__coin {
-  --w: clamp(200px, 23vw, 330px);
-  position: absolute; z-index: 2; top: calc(var(--w) * -.081); width: var(--w);
-  right: calc(-1 * clamp(-24px, (100vw - 1200px) / 2 - 10px, 110px));
-  pointer-events: none; filter: drop-shadow(0 24px 34px rgb(0 0 0 / .5)); animation: float 8s ease-in-out infinite;
+  position: absolute; right: var(--tp);
+  top: calc(var(--tp) + var(--sal) * .13);
+  height: calc(100% - 2 * var(--tp) - var(--sal) * .13 + 4px); width: auto;
+  pointer-events: none; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .45));
 }
-#terms .head p { max-width: calc(100% - var(--coin-room, 0px)); }
-/* Правая колонка над панелью отдана монете: подзаголовок стоит под заголовком */
-@media (min-width: 900px) { #terms .head { grid-template-columns: 1fr; } #terms .head p { --coin-room: 0px; max-width: 30rem; } }
-@media (max-width: 899px) {
-  .terms__coin { --w: clamp(130px, 30vw, 240px); right: 0; }
-  #terms .head p { --coin-room: calc(clamp(130px, 30vw, 240px) * .8); }
+@media (max-width: 599px) {
+  .terms__main { padding-right: var(--tp); }
+  .terms__coin { height: calc(var(--sal) * .9); top: calc(var(--tp) + var(--sal) * .05); }
 }
-@media (min-width: 900px) { .terms { grid-template-columns: 5fr 7fr; } }
-.terms__main { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line-soft); }
-@media (min-width: 900px) { .terms__main { border-bottom: 0; border-right: 1px solid var(--line-soft); } }
-.terms__salary { font-size: clamp(3rem, 7vw, 5.25rem); font-weight: 300; line-height: 1; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
-.terms__main span { color: var(--muted); max-width: 22rem; }
 .terms__grid { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
-.terms__grid div { display: flex; flex-direction: column; gap: 8px; padding: clamp(22px, 3vw, 36px); border-bottom: 1px solid var(--line-soft); }
-.terms__grid div:nth-child(odd) { border-right: 1px solid var(--line-soft); }
-.terms__grid dt { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
-.terms__grid dd { margin: 0; color: var(--muted); font-size: .95rem; }
+.terms__grid div { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 3vw, 32px) var(--tp); border-bottom: 1px solid var(--line-soft); }
+.terms__grid div + div { border-left: 1px solid var(--line-soft); }
+.terms__grid div:nth-child(3) { border-left: 0; }
 @media (max-width: 479px) {
   .terms__grid { grid-template-columns: 1fr; }
-  .terms__grid div:nth-child(odd) { border-right: 0; }
+  .terms__grid div + div { border-left: 0; }
 }
+.terms__grid dt { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+.terms__grid dd { margin: 0; color: var(--muted); font-size: .95rem; }
 .terms__strip {
   grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
-  padding: 20px clamp(22px, 4vw, 48px);
+  padding: 20px var(--tp);
   background: var(--rose); color: var(--on-rose); font-weight: 500;
 }
 .terms__strip b { font-weight: 600; }
