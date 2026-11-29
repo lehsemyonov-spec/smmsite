@@ -124,7 +124,7 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
 .top__logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: .95rem; text-decoration: none; }
-.top__logo img { width: 28px; height: 28px; border-radius: 8px; }
+.top__logo img { width: 30px; height: 30px; filter: drop-shadow(0 0 6px rgb(242 201 218 / .35)); }
 
 /* ---------- Первый экран ---------- */
 .hero { position: relative; padding-top: clamp(40px, 7vw, 88px); overflow: clip; }
