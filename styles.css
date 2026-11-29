@@ -281,7 +281,9 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
   top: calc(var(--tp) + var(--sal) * .13);
   height: calc(100% - 2 * var(--tp) - var(--sal) * .13 + 4px); width: auto;
   pointer-events: none; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .45));
+  animation: coin-float 6s ease-in-out infinite;
 }
+@keyframes coin-float { 0%, 100% { translate: 0 -3px; rotate: -2deg; } 50% { translate: 0 3px; rotate: 2deg; } }
 @media (max-width: 599px) {
   .terms__main { padding-right: var(--tp); }
   .terms__coin { height: calc(var(--sal) * .9); top: calc(var(--tp) + var(--sal) * .05); }
