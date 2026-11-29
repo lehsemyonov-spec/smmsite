@@ -145,10 +145,20 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .hero__glow { position: absolute; inset: 10% -10% 20%; background: radial-gradient(closest-side, rgb(242 201 218 / .35), transparent); filter: blur(30px); pointer-events: none; }
 .hero__card {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px;
-  padding: clamp(104px, 30%, 136px) 32px 40px;
+  padding: 34px 32px 40px;
   border-radius: 200px 200px var(--radius) var(--radius);   /* арка, как в исходном сайте */
   text-align: center;
 }
+/* Глаз: тихий линейный знак в пустоте арки. Тоньше и бледнее текста, без движения — главная здесь бабочка.
+   Центрирован по горизонтали и стоит посередине между вершиной арки и первой строкой. */
+.hero__eye {
+  display: block; width: 60px; height: auto; margin: 0 auto 12px;
+  fill: none; stroke: var(--rose); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .5; filter: drop-shadow(0 0 5px rgb(242 201 218 / .35));
+}
+.hero__eye .lash { stroke: var(--lavender); }
+.hero__eye .pupil { fill: rgb(242 201 218 / .6); stroke: none; }
+.hero__eye .glint { fill: var(--bg); stroke: none; }
 .hero__card-text { font: 400 clamp(1.3rem, 2vw, 1.5rem)/1.35 var(--f-sans); letter-spacing: -.01em; }
 .hero__card-note { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--lavender); }
 /* Видео 1088×800: бабочка сидит лапками на 89% высоты кадра, по центру.
