@@ -185,14 +185,14 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 .head p { max-width: 30rem; color: var(--muted); }
 
 /* Задачи: карточки лесенкой */
-.tasks { display: grid; gap: 16px; }
+.tasks { display: grid; gap: 16px; align-items: start; }
 @media (max-width: 639px) {
   .tasks { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; scrollbar-width: none; }
   .tasks::-webkit-scrollbar { display: none; }
   .task { scroll-snap-align: start; }
 }
-.task { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 112px 26px 30px; min-height: 360px; margin-top: 56px; }
-.task__icon { position: absolute; top: -56px; left: 14px; width: 144px; height: 144px; object-fit: contain; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .45)); transition: transform .6s var(--ease); }
+.task { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 136px 26px 30px; margin-top: 68px; }
+.task__icon { position: absolute; top: -68px; left: 8px; width: 188px; height: 188px; object-fit: contain; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .45)); transition: transform .6s var(--ease); }
 .task:hover .task__icon { transform: translateY(-6px) rotate(-3deg); }
 .task h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; margin-top: 6px; }
 .task p { color: var(--muted); font-size: .98rem; }
@@ -327,7 +327,7 @@ em { font-family: var(--f-accent); font-style: italic; font-weight: 500; color: 
 
 /* Липкая кнопка на мобильных */
 .dock {
-  position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
+  position: fixed; left: var(--gutter); right: var(--gutter); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 16px 22px; border-radius: 999px;
   background: var(--rose); color: var(--on-rose); text-decoration: none; font-weight: 500;
